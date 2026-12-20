@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Site de página única para comércio local em Uberlândia: serviços, horários, localização e botão de WhatsApp. A partir de R$ 497.">
+<link rel="icon" href="data:,">
+<title>Sites para comércio local — Dominique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f0; --surface:#ffffff; --surface2:#e3ebe7;
+  --ink:#10231c; --muted:#4c5f57; --line:#cfdcd4;
+  --brand:#0c5c3f; --brand-ink:#ffffff; --accent:#e8a33d;
+  --wa:#128c4a; --wa-dark:#0b6e39;
+  --mock-bg:#fff8ec; --mock-ink:#2a1c0d;
+  --shadow:0 18px 40px rgba(16,35,28,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1713; --surface:#14231d; --surface2:#1a2d25;
+    --ink:#eaf3ee; --muted:#a7bcb1; --line:#2a4036;
+    --brand:#2fae7c; --brand-ink:#07130d; --accent:#e8a33d;
+    --wa:#1da851; --wa-dark:#128c4a;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.55;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.sec-head{max-width:640px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(28px,5vw,40px);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:10px}
+
+/* top bar */
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px}
+.brand span{color:var(--muted);font-weight:500;font-size:15px}
+.topbar nav{display:flex;gap:4px}
+.topbar nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+.topbar nav a:hover{background:var(--surface2)}
+@media(max-width:640px){.topbar nav a:not(.nav-cta){display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:13px 24px;border-radius:14px;border:0;cursor:pointer;
+  font:inherit;font-weight:700;font-size:16px;text-decoration:none;text-align:center}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-dark)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn svg{flex:none}
+
+/* hero */
+.hero{padding:52px 0 44px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+.eyebrow{display:inline-block;background:var(--surface2);color:var(--brand);
+  font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+@media(prefers-color-scheme:dark){.eyebrow{color:var(--ink)}}
+.hero h1{font-size:clamp(36px,7vw,58px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--brand);box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--accent) 55%,transparent)}
+.hero .lead{color:var(--muted);font-size:19px;margin:20px 0 28px;max-width:34em}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{color:var(--muted);font-size:15px;margin-top:16px}
+
+/* phone mockup (illustrative example) */
+.mock-wrap{display:flex;justify-content:center}
+.phone{width:min(320px,88vw);background:var(--mock-bg);color:var(--mock-ink);
+  border-radius:34px;border:10px solid #16241e;box-shadow:var(--shadow);overflow:hidden}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;
+  padding:10px 18px 4px;font-size:12px;font-weight:600;color:#7a6a55}
+.mock-hero{padding:18px 20px 14px}
+.mock-tag{display:inline-block;background:#f3ddba;color:#7a4d12;font-size:11.5px;font-weight:700;
+  padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.mock-hero h3{font-size:26px;font-weight:800}
+.mock-hero p{font-size:14px;color:#6b5942;margin-top:6px}
+.mock-list{padding:6px 20px 4px;display:grid;gap:0}
+.mock-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;
+  border-top:1px solid #ecdcc0;font-size:14.5px}
+.mock-row b{font-weight:600}
+.mock-row span{color:#7a4d12;font-weight:700;white-space:nowrap}
+.mock-meta{padding:12px 20px 4px;font-size:13.5px;color:#6b5942;display:grid;gap:5px}
+.mock-wa{margin:14px 16px 18px;background:#128c4a;color:#fff;font-weight:700;
+  text-align:center;padding:13px;border-radius:13px;font-size:15px}
+.mock-caption{text-align:center;color:var(--muted);font-size:13.5px;margin-top:14px}
+
+/* fact strip */
+.facts{background:var(--brand);color:var(--brand-ink)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:22px;padding-bottom:22px}
+@media(max-width:640px){.facts .wrap{grid-template-columns:1fr;gap:14px}}
+.fact b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:21px}
+.fact span{font-size:15px;opacity:.88}
+
+/* for whom */
+.kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.kinds{grid-template-columns:1fr}}
+.kind{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.kind h3{font-size:21px;font-weight:700;margin-bottom:8px}
+.kind p{color:var(--muted);font-size:15.5px}
+.kind .ex{margin-top:14px;font-size:15px;background:var(--surface2);border-radius:12px;padding:12px 14px}
+.kind .ex b{color:var(--brand)}
+@media(prefers-color-scheme:dark){.kind .ex b{color:var(--ink)}}
+
+/* includes */
+.includes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.includes{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.includes{grid-template-columns:1fr}}
+.inc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.inc .ico{width:42px;height:42px;border-radius:12px;background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;color:var(--brand);margin-bottom:14px}
+.inc h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.inc p{color:var(--muted);font-size:15px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+@media(max-width:760px){.prices{grid-template-columns:1fr}}
+.plan{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;
+  padding:30px;display:flex;flex-direction:column}
+.plan.featured{border-color:var(--brand);box-shadow:var(--shadow);position:relative}
+.plan .flag{position:absolute;top:-14px;left:26px;background:var(--accent);color:#2a1c0d;
+  font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px}
+.plan h3{font-size:23px;font-weight:800}
+.plan .desc{color:var(--muted);font-size:15.5px;margin:8px 0 20px}
+.price{font-family:"Bricolage Grotesque",sans-serif;font-size:44px;font-weight:800;line-height:1}
+.price small{font-size:16px;font-weight:600;color:var(--muted)}
+.plan ul{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:11px;font-size:15.5px}
+.plan li{display:flex;gap:10px}
+.plan li svg{flex:none;margin-top:3px;color:var(--brand)}
+.plan .btn{margin-top:auto;width:100%}
+.maint{margin-top:18px;background:var(--surface2);border-radius:18px;padding:24px 26px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between}
+.maint h3{font-size:20px;font-weight:700}
+.maint p{color:var(--muted);font-size:15.5px;margin-top:4px;max-width:38em}
+.maint .mprice{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;white-space:nowrap}
+.maint .mprice small{font-size:15px;color:var(--muted);font-weight:600}
+.pay-note{color:var(--muted);font-size:15px;margin-top:18px;text-align:center}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.step .num{font-family:"Bricolage Grotesque",sans-serif;font-size:15px;font-weight:800;
+  width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.projects{grid-template-columns:1fr}}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;
+  display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink)}
+.proj:hover{border-color:var(--brand)}
+.proj h3{font-size:20px;font-weight:700}
+.proj p{color:var(--muted);font-size:15px;flex:1}
+.proj .go{color:var(--brand);font-weight:700;font-size:15px}
+.about{margin-top:18px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+@media(max-width:700px){.about{grid-template-columns:1fr}}
+.about h3{font-size:21px;font-weight:700;margin-bottom:8px}
+.about p{color:var(--muted);font-size:15.5px;max-width:42em}
+.stats{display:flex;gap:28px}
+.stat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:28px;font-weight:800}
+.stat span{color:var(--muted);font-size:14px}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:780px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 22px}
+summary{cursor:pointer;font-weight:700;font-size:16.5px;padding:16px 0;min-height:44px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:500;color:var(--brand);flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);font-size:15.5px;padding:0 0 18px}
+
+/* final + footer */
+.final{background:var(--brand);color:var(--brand-ink);border-radius:26px;
+  padding:44px 32px;text-align:center}
+.final h2{font-size:clamp(27px,5vw,38px);font-weight:800;max-width:18em;margin:0 auto}
+.final p{opacity:.9;margin:14px auto 26px;max-width:34em}
+.final .btn-wa{background:#fff;color:var(--wa-dark)}
+.final .btn-wa:hover{background:#e9f5ee}
+footer{padding:36px 0 12px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:var(--ink);font-weight:600;padding:6px 0;display:inline-block}
+
+/* scroll reveal (class added by JS; content stays visible without it) */
+.reveal{opacity:0;transform:translateY(18px);
+  transition:opacity .6s ease,transform .65s cubic-bezier(.22,.61,.36,1);
+  transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media print{.reveal{opacity:1;transform:none}}
+
+/* demo carousel */
+.carousel{max-width:920px;margin:0 auto}
+.car-viewport{overflow:hidden;border:1px solid var(--line);border-radius:22px;
+  background:var(--surface);box-shadow:var(--shadow)}
+.car-track{display:flex;transition:transform .55s cubic-bezier(.22,.61,.36,1);
+  touch-action:pan-y;cursor:grab}
+.car-track:active{cursor:grabbing}
+@media (prefers-reduced-motion:reduce){.car-track{transition:none}}
+.car-slide{flex:0 0 100%;display:grid;grid-template-columns:1.05fr .95fr;min-height:330px}
+@media(max-width:700px){.car-slide{grid-template-columns:1fr;min-height:0}}
+.car-visual{position:relative;display:flex;align-items:center;justify-content:center;
+  background:var(--slide-bg);color:var(--slide-ink);padding:36px 28px;min-height:230px}
+.car-visual svg{width:min(250px,62vw);height:auto}
+.car-tag{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.88);color:#2a1c0d;
+  font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px}
+.car-body{padding:32px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+@media(max-width:700px){.car-body{padding:24px}}
+.car-body .seg{font-weight:700;color:var(--brand);font-size:15px}
+@media(prefers-color-scheme:dark){.car-body .seg{color:var(--ink)}}
+.car-body h3{font-size:25px;font-weight:800}
+.car-body p{color:var(--muted);font-size:15.5px}
+.car-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.car-chips span{background:var(--surface2);border-radius:999px;padding:6px 13px;
+  font-size:14px;font-weight:600}
+.car-controls{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.car-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.car-btn:hover{border-color:var(--brand);color:var(--brand)}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:30px;height:30px;background:none;border:0;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center}
+.car-dot::after{content:"";width:10px;height:10px;border-radius:999px;background:var(--line);
+  transition:width .3s ease,background .3s ease}
+.car-dot[aria-current="true"]::after{width:26px;background:var(--brand)}
+.car-hint{text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
+
+/* fixed WhatsApp CTA */
+.fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line)}
+.fixed-cta .btn{width:100%;max-width:520px;margin:0 auto;display:flex}
+@media(min-width:821px){
+  .fixed-cta{left:auto;right:22px;bottom:22px;border:0;background:none;backdrop-filter:none;padding:0}
+  .fixed-cta .btn{width:auto;box-shadow:var(--shadow);border-radius:999px;padding:14px 26px}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Dominique <span>· sites para comércio local</span></div>
+    <nav>
+      <a href="#pacotes">Pacotes</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#faq">Dúvidas</a>
+      <a class="nav-cta" href="https://wa.me/5534992711908?text=Ol%C3%A1%2C%20Dominique!%20Quero%20um%20site%20para%20o%20meu%20com%C3%A9rcio.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Uberlândia · MG</span>
+        <h1>Seu comércio no Google, com pedido direto no <em>WhatsApp</em></h1>
+        <p class="lead">Um site simples, de página única, com seus serviços ou cardápio, horários, localização e um botão que leva o cliente direto para o seu WhatsApp. Sem mensalidade obrigatória e sem complicação.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" href="https://wa.me/5534992711908?text=Ol%C3%A1%2C%20Dominique!%20Quero%20um%20site%20para%20o%20meu%20com%C3%A9rcio.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg>
+            Pedir meu site no WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#pacotes">Ver pacotes e preços</a>
+        </div>
+        <p class="hero-note">Me chama no WhatsApp: (34) 9 9271-1908. Sem compromisso — primeiro a gente conversa sobre o seu negócio.</p>
+      </div>
+
+      <div>
+        <div class="mock-wrap">
+          <div class="phone" role="img" aria-label="Exemplo ilustrativo de site de padaria no celular, com cardápio, horários e botão de WhatsApp">
+            <div class="bar"><span>9:41</span><span>seunegocio.com.br</span><span>●●●</span></div>
+            <div class="mock-hero">
+              <span class="mock-tag">Padaria · Uberlândia</span>
+              <h3>Padaria do Bairro</h3>
+              <p>Pão francês saindo do forno o dia todo, bolos sob encomenda e café da manhã completo.</p>
+            </div>
+            <div class="mock-list">
+              <div class="mock-row"><b>Pão francês (kg)</b><span>R$ 16,90</span></div>
+              <div class="mock-row"><b>Bolo de cenoura</b><span>R$ 42,00</span></div>
+              <div class="mock-row"><b>Café da manhã</b><span>R$ 24,90</span></div>
+            </div>
+            <div class="mock-meta">
+              <span><b>Horário:</b> seg a sáb · 6h às 20h</span>
+              <span><b>Endereço:</b> Av. Exemplo, 123 — Centro</span>
+            </div>
+            <div class="mock-wa">Pedir pelo WhatsApp</div>
+          </div>
+        </div>
+        <p class="mock-caption">Exemplo ilustrativo de como fica no celular do cliente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTS -->
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>5 a 7 dias</b><span>prazo de entrega após o envio do conteúdo</span></div>
+      <div class="fact"><b>50% + 50%</b><span>metade na entrada, metade só na entrega, via Pix</span></div>
+      <div class="fact"><b>Feito para celular</b><span>onde o seu cliente realmente procura</span></div>
+    </div>
+  </div>
+
+  <!-- FOR WHOM -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Para quem é</h2>
+        <p>Se o seu cliente hoje só te encontra pelo Instagram ou pelo boca a boca, um site próprio coloca seu endereço, horários e preços a um clique de distância — inclusive para quem pesquisa no Google.</p>
+      </div>
+      <div class="kinds">
+        <article class="kind">
+          <h3>Padarias, lanchonetes e restaurantes</h3>
+          <p>Cardápio com preços sempre atualizado, sem depender de foto borrada no story.</p>
+          <p class="ex">O cliente vê o cardápio e toca em <b>“Pedir pelo WhatsApp”</b> já com a mensagem pronta.</p>
+        </article>
+        <article class="kind">
+          <h3>Barbearias e salões</h3>
+          <p>Serviços, preços e horários num lugar só, fácil de compartilhar no perfil e no cartão.</p>
+          <p class="ex">O cliente confere o corte e toca em <b>“Agendar pelo WhatsApp”</b>.</p>
+        </article>
+        <article class="kind">
+          <h3>Oficinas e prestadores de serviço</h3>
+          <p>Lista de serviços, área de atendimento e contato direto, sem formulário complicado.</p>
+          <p class="ex">O cliente descreve o problema e toca em <b>“Pedir orçamento”</b>.</p>
+        </article>
+        <article class="kind">
+          <h3>Lojas de bairro</h3>
+          <p>Vitrine com os produtos principais, endereço com mapa e horário de funcionamento.</p>
+          <p class="ex">O cliente pergunta a disponibilidade em <b>“Chamar no WhatsApp”</b>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INCLUDES -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>O que entra na página</h2>
+        <p>Tudo o que o cliente precisa para decidir e te chamar — nada além disso.</p>
+      </div>
+      <div class="includes">
+        <article class="inc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <h3>Serviços ou cardápio</h3>
+          <p>Sua lista completa com preços, organizada para ler rápido no celular.</p>
+        </article>
+        <article class="inc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2z"/></svg></div>
+          <h3>Botão de WhatsApp</h3>
+          <p>Visível o tempo todo, com mensagem pré-preenchida para o cliente só enviar.</p>
+        </article>
+        <article class="inc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Horários</h3>
+          <p>Dias e horários de funcionamento claros, sem o cliente precisar perguntar.</p>
+        </article>
+        <article class="inc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <h3>Localização com mapa</h3>
+          <p>Endereço com mapa incorporado e botão para traçar a rota até a sua porta.</p>
+        </article>
+        <article class="inc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+          <h3>Perfeito no celular</h3>
+          <p>Carrega rápido e se adapta a qualquer tela, do celular ao computador.</p>
+        </article>
+        <article class="inc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></div>
+          <h3>Pronto para o Google</h3>
+          <p>Título e descrição configurados para o seu negócio aparecer nas buscas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO CAROUSEL -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>A galeria do pacote Completo, em ação</h2>
+        <p>É assim que as fotos e os serviços do seu comércio aparecem para o cliente: um destaque de cada vez, fácil de ver no celular. Os exemplos abaixo são ilustrativos — no seu site, entram as fotos reais do seu negócio.</p>
+      </div>
+
+      <div class="carousel" id="demo-carousel" role="region" aria-roledescription="carrossel" aria-label="Exemplos ilustrativos de galeria para comércio local">
+        <div class="car-viewport">
+          <div class="car-track" id="car-track">
+
+            <article class="car-slide" role="group" aria-roledescription="exemplo" aria-label="1 de 4: padaria e lanchonete" style="--slide-bg:#f7e3c3;--slide-ink:#8a5a1d">
+              <div class="car-visual">
+                <span class="car-tag">Exemplo ilustrativo</span>
+                <svg viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M82 34c-5-7 5-9 0-16M112 34c-5-7 5-9 0-16M142 34c-5-7 5-9 0-16"/>
+                  <path d="M38 112c-13-7-19-20-15-33 5-17 23-28 46-32 26-4 56-4 82 0 23 4 41 15 46 32 4 13-2 26-15 33-8 4-19 6-32 6H70c-13 0-24-2-32-6z"/>
+                  <path d="M72 68l13 15M110 62l13 15M148 68l13 15"/>
+                  <path d="M28 140h164"/>
+                </svg>
+              </div>
+              <div class="car-body">
+                <span class="seg">Padaria e lanchonete</span>
+                <h3>Fotos que dão fome antes do pedido</h3>
+                <p>A galeria mostra o que saiu do forno hoje. O cliente vê, escolhe e pede pelo WhatsApp sem precisar perguntar o que tem.</p>
+                <div class="car-chips"><span>Pão francês</span><span>Bolos sob encomenda</span><span>Café da manhã</span></div>
+              </div>
+            </article>
+
+            <article class="car-slide" role="group" aria-roledescription="exemplo" aria-label="2 de 4: barbearia e salão" style="--slide-bg:#cfe3da;--slide-ink:#0c5c3f">
+              <div class="car-visual">
+                <span class="car-tag">Exemplo ilustrativo</span>
+                <svg viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="68" cy="122" r="19"/>
+                  <circle cx="152" cy="122" r="19"/>
+                  <path d="M81 108 172 30M139 108 48 30"/>
+                  <circle cx="110" cy="82" r="5" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <div class="car-body">
+                <span class="seg">Barbearia e salão</span>
+                <h3>Cortes e serviços em destaque</h3>
+                <p>Foto do corte, nome do serviço e preço lado a lado. O cliente já chega sabendo o que quer — e agenda pelo WhatsApp.</p>
+                <div class="car-chips"><span>Corte</span><span>Barba</span><span>Combo corte + barba</span></div>
+              </div>
+            </article>
+
+            <article class="car-slide" role="group" aria-roledescription="exemplo" aria-label="3 de 4: oficina e prestadores de serviço" style="--slide-bg:#d9e2ec;--slide-ink:#33526e">
+              <div class="car-visual">
+                <span class="car-tag">Exemplo ilustrativo</span>
+                <svg viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M44 104l9-32c2-8 8-13 16-13h82c8 0 14 5 16 13l9 32"/>
+                  <path d="M34 104h152v24H34z"/>
+                  <path d="M56 84h108"/>
+                  <circle cx="60" cy="116" r="4" fill="currentColor" stroke="none"/>
+                  <circle cx="160" cy="116" r="4" fill="currentColor" stroke="none"/>
+                  <path d="M52 128v10M168 128v10"/>
+                  <path d="M28 146h164"/>
+                </svg>
+              </div>
+              <div class="car-body">
+                <span class="seg">Oficina e serviços</span>
+                <h3>Trabalho mostrado, orçamento pedido</h3>
+                <p>Serviços realizados e estrutura da oficina em fotos. Quem vê o trabalho feito pede orçamento com mais confiança.</p>
+                <div class="car-chips"><span>Revisão</span><span>Freios</span><span>Suspensão</span></div>
+              </div>
+            </article>
+
+            <article class="car-slide" role="group" aria-roledescription="exemplo" aria-label="4 de 4: loja de bairro" style="--slide-bg:#f3d9d7;--slide-ink:#8c3b34">
+              <div class="car-visual">
+                <span class="car-tag">Exemplo ilustrativo</span>
+                <svg viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M40 58l9-30h122l9 30"/>
+                  <path d="M40 58a14 14 0 0 0 28 0 14 14 0 0 0 28 0 14 14 0 0 0 28 0 14 14 0 0 0 28 0 14 14 0 0 0 28 0"/>
+                  <path d="M54 86v48h112V86"/>
+                  <path d="M94 134v-30h32v30"/>
+                  <path d="M28 146h164"/>
+                </svg>
+              </div>
+              <div class="car-body">
+                <span class="seg">Loja de bairro</span>
+                <h3>Vitrine sempre aberta</h3>
+                <p>Novidades e produtos principais em destaque, mesmo com a loja fechada. O cliente pergunta a disponibilidade no WhatsApp.</p>
+                <div class="car-chips"><span>Novidades</span><span>Promoções</span><span>Encomendas</span></div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+        <div class="car-controls">
+          <button class="car-btn" id="car-prev" type="button" aria-label="Exemplo anterior">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+          </button>
+          <div class="car-dots" id="car-dots"></div>
+          <button class="car-btn" id="car-next" type="button" aria-label="Próximo exemplo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <p class="car-hint">Arraste para o lado ou use as setas para ver os exemplos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pacotes" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Pacotes e preços</h2>
+        <p>Preço fechado, sem surpresa. Você só paga a segunda metade quando o site estiver no ar e aprovado por você.</p>
+      </div>
+      <div class="prices">
+        <article class="plan">
+          <h3>Essencial</h3>
+          <p class="desc">Para quem quer estar na internet com o básico bem feito.</p>
+          <p class="price">R$ 497 <small>único</small></p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Página única completa</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Serviços ou cardápio com preços</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Botão de WhatsApp com mensagem pronta</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Horários e mapa de localização</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Entrega em 5 a 7 dias</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/5534992711908?text=Ol%C3%A1%2C%20Dominique!%20Tenho%20interesse%20no%20pacote%20Essencial%20(R%24%20497)%20para%20o%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">Quero o Essencial</a>
+        </article>
+
+        <article class="plan featured">
+          <span class="flag">Mais completo</span>
+          <h3>Completo</h3>
+          <p class="desc">Para quem quer mostrar o negócio por dentro e passar mais confiança.</p>
+          <p class="price">R$ 797 <small>único</small></p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Tudo do pacote Essencial</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Galeria de fotos do negócio e dos produtos</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Seção de depoimentos de clientes</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Formulário de contato/orçamento</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>Entrega em 5 a 7 dias</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/5534992711908?text=Ol%C3%A1%2C%20Dominique!%20Tenho%20interesse%20no%20pacote%20Completo%20(R%24%20797)%20para%20o%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">Quero o Completo</a>
+        </article>
+      </div>
+
+      <div class="maint">
+        <div>
+          <h3>Manutenção mensal <span style="color:var(--muted);font-weight:500">(opcional)</span></h3>
+          <p>Atualizações de texto, preços e horários sempre que precisar, sem você mexer em nada. Cancele quando quiser — o site continua seu.</p>
+        </div>
+        <p class="mprice">R$ 59 <small>/mês</small></p>
+      </div>
+      <p class="pay-note">Pagamento via Pix: 50% para começar, 50% na entrega. Domínio e hospedagem são combinados na conversa, sem custo escondido.</p>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Como funciona</h2>
+        <p>Quatro passos, tudo pelo WhatsApp. Você não precisa entender de tecnologia.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><div class="num">1</div><h3>Conversa</h3><p>Você me conta do seu negócio: o que vende, horários, endereço e o que quer destacar.</p></article>
+        <article class="step"><div class="num">2</div><h3>Conteúdo</h3><p>Você envia fotos, cardápio ou lista de serviços. Se não tiver texto pronto, eu ajudo a montar.</p></article>
+        <article class="step"><div class="num">3</div><h3>Prévia</h3><p>Em 5 a 7 dias você recebe o link da prévia e pede os ajustes que quiser.</p></article>
+        <article class="step"><div class="num">4</div><h3>No ar</h3><p>Aprovado, o site entra no ar e você paga a segunda metade. Simples assim.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projetos" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Projetos já publicados</h2>
+        <p>Trabalhos reais, no ar, que você pode abrir agora para ver o cuidado com cada detalhe.</p>
+      </div>
+      <div class="projects">
+        <a class="proj" href="https://izanum1.github.io/Portf-lio" target="_blank" rel="noopener">
+          <h3>Portfólio pessoal</h3>
+          <p>Página de apresentação com projetos e habilidades — o mesmo tipo de página única que o seu negócio receberia.</p>
+          <span class="go">Abrir o site →</span>
+        </a>
+        <a class="proj" href="https://izanum1.github.io/Nossa_Historia" target="_blank" rel="noopener">
+          <h3>Nossa História</h3>
+          <p>Página comemorativa com fotos e linha do tempo, feita para ser compartilhada pelo celular.</p>
+          <span class="go">Abrir o site →</span>
+        </a>
+        <a class="proj" href="https://campo-minado-d7tk.onrender.com" target="_blank" rel="noopener">
+          <h3>Campo Minado</h3>
+          <p>O jogo clássico refeito para o navegador, com lógica completa em JavaScript.</p>
+          <span class="go">Jogar agora →</span>
+        </a>
+      </div>
+
+      <div class="about">
+        <div>
+          <h3>Quem faz o seu site</h3>
+          <p>Sou <strong>Dominique Tomaz Marques</strong>, de Uberlândia, estudante de Desenvolvimento de Sistemas na Proz Educação. Trabalho com HTML, CSS, JavaScript e PHP, e atendo comércios locais de forma direta: você fala comigo, não com uma agência. Código e projetos abertos no <a href="https://github.com/Izanum1" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>42</b><span>problemas resolvidos no Beecrowd</span></div>
+          <div class="stat"><b>Top 14%</b><span>no ranking da plataforma</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Dúvidas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Eu já tenho Instagram. Preciso de site?</summary>
+          <p>O Instagram é ótimo para quem já te conhece. O site é para quem ainda não conhece: ele aparece quando alguém pesquisa no Google “padaria perto de mim” ou “barbearia em Uberlândia”, e reúne cardápio, horários e endereço num lugar só, sem depender do algoritmo.</p>
+        </details>
+        <details>
+          <summary>Preciso pagar mensalidade?</summary>
+          <p>Não. O site é pagamento único (R$ 497 ou R$ 797). A manutenção de R$ 59/mês é opcional, só para quem quer que eu faça as atualizações de preços, textos e horários. Sem ela, o site continua no ar do mesmo jeito.</p>
+        </details>
+        <details>
+          <summary>Como é o pagamento?</summary>
+          <p>Via Pix, em duas partes: 50% para começar o trabalho e 50% só na entrega, depois que você aprovar a prévia. Você nunca paga tudo antes de ver o resultado.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo leva?</summary>
+          <p>De 5 a 7 dias depois que você envia o conteúdo (fotos, cardápio ou serviços, horários e endereço). Se faltar algum texto, eu ajudo a escrever.</p>
+        </details>
+        <details>
+          <summary>E se eu quiser mudar um preço depois?</summary>
+          <p>Com a manutenção mensal, é só me mandar a alteração pelo WhatsApp que eu atualizo. Sem manutenção, combinamos um valor avulso para a alteração — sem compromisso.</p>
+        </details>
+        <details>
+          <summary>O site funciona no celular?</summary>
+          <p>Sim — ele é feito primeiro para o celular, que é onde a maioria dos clientes procura. Também abre normalmente no computador e no tablet.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <h2>Pronto para o seu comércio ser encontrado?</h2>
+        <p>Me chama no WhatsApp, me conta do seu negócio e eu te digo exatamente como ficaria a sua página — sem compromisso.</p>
+        <a class="btn btn-wa" href="https://wa.me/5534992711908?text=Ol%C3%A1%2C%20Dominique!%20Quero%20um%20site%20para%20o%20meu%20com%C3%A9rcio.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">Chamar no WhatsApp · (34) 9 9271-1908</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Dominique Tomaz Marques · Uberlândia, MG</span>
+    <span>
+      <a href="https://wa.me/5534992711908" target="_blank" rel="noopener">WhatsApp (34) 9 9271-1908</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:mnick2707@gmail.com">mnick2707@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Izanum1" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<div class="fixed-cta">
+  <a class="btn btn-wa" href="https://wa.me/5534992711908?text=Ol%C3%A1%2C%20Dominique!%20Quero%20um%20site%20para%20o%20meu%20com%C3%A9rcio.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg>
+    Pedir meu site no WhatsApp
+  </a>
+</div>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Entrada suave ao rolar: fade + subida leve, uma vez por elemento. */
+  if (!reduced && 'IntersectionObserver' in window) {
+    var targets = document.querySelectorAll(
+      '.sec-head,.kind,.inc,.carousel,.plan,.maint,.step,.proj,.about,.faq details,.final,.fact'
+    );
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (el) {
+      var pos = el.parentElement
+        ? Array.prototype.indexOf.call(el.parentElement.children, el)
+        : 0;
+      el.style.setProperty('--d', Math.min(pos, 3) * 70 + 'ms');
+      el.classList.add('reveal');
+      revealIO.observe(el);
+    });
+  }
+
+  /* Carrossel de demonstração da galeria. */
+  var root = document.getElementById('demo-carousel');
+  if (!root) return;
+  var track = document.getElementById('car-track');
+  var slides = track.children;
+  var dotsWrap = document.getElementById('car-dots');
+  var index = 0;
+  var timer = null;
+  var visible = false;
+  var names = ['padaria e lanchonete', 'barbearia e salão', 'oficina e serviços', 'loja de bairro'];
+  var dots = [];
+
+  for (var i = 0; i < slides.length; i++) {
+    (function (n) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'car-dot';
+      dot.setAttribute('aria-label', 'Ir para o exemplo ' + (n + 1) + ': ' + names[n]);
+      dot.addEventListener('click', function () { go(n); restart(); });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    })(i);
+  }
+
+  function go(n) {
+    index = (n + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + index * 100 + '%)';
+    for (var j = 0; j < slides.length; j++) {
+      slides[j].setAttribute('aria-hidden', j === index ? 'false' : 'true');
+      if (j === index) dots[j].setAttribute('aria-current', 'true');
+      else dots[j].removeAttribute('aria-current');
+    }
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function start() {
+    if (reduced || timer || !visible || document.hidden) return;
+    timer = setInterval(function () { go(index + 1); }, 5000);
+  }
+  function restart() { stop(); start(); }
+
+  document.getElementById('car-prev').addEventListener('click', function () { go(index - 1); restart(); });
+  document.getElementById('car-next').addEventListener('click', function () { go(index + 1); restart(); });
+
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { go(index - 1); restart(); }
+    if (e.key === 'ArrowRight') { go(index + 1); restart(); }
+  });
+
+  /* Pausa o avanço automático enquanto a pessoa interage. */
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
+
+  /* Arrastar / deslizar para trocar de exemplo. */
+  var startX = null;
+  track.addEventListener('pointerdown', function (e) { startX = e.clientX; stop(); });
+  track.addEventListener('pointerup', function (e) {
+    if (startX === null) return;
+    var dx = e.clientX - startX;
+    startX = null;
+    if (dx <= -40) go(index + 1);
+    else if (dx >= 40) go(index - 1);
+    start();
+  });
+  track.addEventListener('pointercancel', function () { startX = null; start(); });
+
+  /* Só avança sozinho quando o carrossel está na tela. */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) start(); else stop();
+    }, { threshold: 0.35 }).observe(root);
+  } else {
+    visible = true;
+    start();
+  }
+
+  go(0);
+})();
+</script>
+</body>
+</html>
